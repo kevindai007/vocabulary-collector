@@ -1,0 +1,65 @@
+{
+    "manifest_version": 3,
+    "name": "Vocabulary Collector",
+    "version": "1.0.0",
+    "description": "Collect and translate vocabulary from web pages.",
+    "permissions": [
+        "identity",
+        "storage",
+        "activeTab",
+        "scripting",
+        "contextMenus",
+        "alarms"
+    ],
+    "host_permissions": [
+        "http://localhost:8080/*",
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "src/background/service_worker.js",
+        "type": "module"
+    },
+    "action": {
+        "default_popup": "src/popup/popup.html",
+        "default_title": "Vocabulary Collector"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content/bubble.js",
+                "src/content/content.js"
+            ],
+            "css": [
+                "src/content/styles.css"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "assets/*",
+                "src/content/styles.css"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+    "oauth2": {
+        "client_id": "375581083664-a41fudjuk7vbih9fp6g39imr0foan1ik.apps.googleusercontent.com",
+        "scopes": [
+            "openid",
+            "email",
+            "profile"
+        ]
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

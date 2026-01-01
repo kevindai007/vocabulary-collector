@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="../../assets/logo.png" alt="" class="logo" id="logo-img" style="display:none">
+            <h1>Vocab Collector</h1>
+        </header>
+
+        <main id="main-content">
+            <div id="loading" class="state-view">
+                <div class="loader"></div>
+            </div>
+
+            <div id="login-view" class="state-view hidden">
+                <p>Sign in to collect vocabulary.</p>
+                <button id="login-btn" class="primary-btn">
+                    <span class="icon">G</span> Sign in with Google
+                </button>
+            </div>
+
+            <div id="dashboard-view" class="state-view hidden">
+                <div class="user-info">
+                    <img id="user-avatar" src="" alt="Avatar">
+                    <div class="user-details">
+                        <span id="user-name">User</span>
+                        <span id="sync-status" class="status-badge synced">Synced</span>
+                    </div>
+                </div>
+                
+                <div class="stats-card">
+                    <div class="stat">
+                        <span class="stat-val" id="total-words">--</span>
+                        <span class="stat-label">Words</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-val" id="today-words">--</span>
+                        <span class="stat-label">Today</span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="sync-btn" class="secondary-btn">Sync Now</button>
+                    <!-- Link to full dashboard (for now, placeholder or localhost) -->
+                    <a href="http://localhost:8080/dashboard" target="_blank" class="text-link">Open Dashboard</a>
+                </div>
+                
+                <div class="debug">
+                    <button id="logout-btn" class="text-btn">Logout</button>
+                </div>
+            </div>
+            
+            <div id="error-view" class="state-view hidden">
+                <p class="error-msg"></p>
+                <button id="retry-btn" class="secondary-btn">Retry</button>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

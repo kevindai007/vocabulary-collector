@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vocabulary-collector
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vocab_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    com.vocab: DEBUG
+
+app:
+  google:
+    client-id: ${GOOGLE_CLIENT_ID}
+  jwt:
+    secret: ${JWT_SECRET:verysecretkeyMustBeLongEnoughForHMAC256}
+    expiration-ms: 31536000000
+  azure:
+    translator:
+      key: ${AZURE_TRANSLATOR_KEY}
+      region: ${AZURE_TRANSLATOR_REGION}
+      endpoint: ${AZURE_TRANSLATOR_ENDPOINT:https://api.cognitive.microsofttranslator.com}
