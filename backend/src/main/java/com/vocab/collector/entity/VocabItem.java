@@ -81,4 +81,17 @@ public class VocabItem {
     @Column(name = "is_deleted")
     @Builder.Default
     private boolean isDeleted = false;
+
+    // V2 New Fields
+    @Column(name = "domain")
+    private String domain;
+
+    @Column(name = "mastery_level")
+    @Builder.Default
+    private Short masteryLevel = 0; // 0=New, 1=Blurry, 2=Known
+
+    @Column(name = "review_flag")
+    @Builder.Default
+    private Boolean reviewFlag = false;
+
 }

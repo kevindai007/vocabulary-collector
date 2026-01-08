@@ -46,6 +46,17 @@ export async function apiCall(endpoint, method = 'GET', body = null) {
 export const VocabAPI = {
     saveVocab: (vocabData) => apiCall('/v1/vocab', 'POST', vocabData),
     syncVocab: (since) => apiCall(`/v1/vocab?since=${since || ''}`, 'GET'),
+    // V2
+    fetchList: (params) => {
+        const query = new URLSearchParams(params).toString();
+        return apiCall(`/v1/vocab?${query}`, 'GET');
+    },
+    batchUpdate: (updates) => apiCall('/v1/vocab/batch', 'POST', updates),
+    getUserStats: () => apiCall('/v1/users/me/stats', 'GET'),
+    getHeatmap: () => apiCall('/v1/stats/heatmap', 'GET'),
+    getSources: () => apiCall('/v1/stats/sources', 'GET'),
+    getExportUrl: () => `${API_BASE_URL}/v1/export/csv`, // Direct link for download
+
     loginGoogle: (idToken) => apiCall('/auth/google', 'POST', { idToken }),
     getMe: () => apiCall('/auth/me', 'GET')
 };

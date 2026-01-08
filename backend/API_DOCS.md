@@ -85,13 +85,16 @@ Save a new word or phrase.
     ```
 *   **Response** (`200 OK`): Returns the created `VocabDto` (see structure below).
 
-### 2. Sync Vocabulary
-Get all vocabulary items, optionally filtered by modification time.
+### 2. Get Vocabulary (Sync or List)
+Get all vocabulary items, optionally filtered.
 
 *   **URL**: `/v1/vocab`
 *   **Method**: `GET`
 *   **Query Params**:
-    *   `since`: (Optional) ISO-8601 Timestamp (e.g., `2023-10-27T00:00:00Z`). Returns items updated after this time.
+    *   `since`: (Optional) ISO-8601 Timestamp. Returns items updated after this time. (Sync mode)
+    *   `domain`: (Optional) Filter by domain (e.g., `github.com`).
+    *   `masteryLevel`: (Optional) Filter by mastery (0=New, 1=Blurry, 2=Known).
+    *   `sort`: (Optional) Sort field and direction (e.g., `timesSeen,desc` or `addedAt,desc`).
 *   **Response** (`200 OK`): Array of `VocabDto`.
 
 ### 3. Update Vocabulary
@@ -103,7 +106,9 @@ Partial update of a vocabulary item.
     ```json
     {
       "translation": "Updated translation",
-      "timesSeen": 5
+      "timesSeen": 5,
+      "masteryLevel": 1,
+      "reviewFlag": true
     }
     ```
 *   **Response** (`200 OK`): Updated `VocabDto`.
@@ -113,6 +118,64 @@ Partial update of a vocabulary item.
 *   **URL**: `/v1/vocab/{id}`
 *   **Method**: `DELETE`
 *   **Response** (`204 No Content`): Empty body.
+
+### 5. Batch Update (V2)
+Submit multiple updates (e.g., from Word Card session).
+
+*   **URL**: `/v1/vocab/batch`
+*   **Method**: `POST`
+*   **Request Body**: Array of partial objects (must include `id`).
+    ```json
+    [
+      { "id": "...", "masteryLevel": 2, "lastSeenAt": "..." },
+      { "id": "...", "masteryLevel": 1 }
+    ]
+    ```
+*   **Response** (`200 OK`): Empty body.
+
+---
+
+## Analytics Endpoints (V2)
+
+### 1. Get User Stats
+*   **URL**: `/v1/users/me/stats`
+*   **Method**: `GET`
+*   **Response**: `UserStatsDto`.
+    ```json
+    {
+      "totalWords": 150,
+      "todayWords": 5,
+      "masteryRate": 0.45,
+      "streakDays": 0
+    }
+    ```
+
+### 2. Get Heatmap
+*   **URL**: `/v1/stats/heatmap`
+*   **Method**: `GET`
+*   **Response**: Array of daily counts.
+    ```json
+    [{ "date": "2023-10-27", "count": 10 }]
+    ```
+
+### 3. Get Sources
+*   **URL**: `/v1/stats/sources`
+*   **Method**: `GET`
+*   **Response**: Array of source domains.
+    ```json
+    [{ "domain": "github.com", "count": 20 }]
+    ```
+
+---
+
+## Export Endpoints (V2)
+
+### 1. Export CSV
+Download vocabulary as CSV (UTF-8 with BOM).
+
+*   **URL**: `/v1/export/csv`
+*   **Method**: `GET`
+*   **Response**: File download (`text/csv`).
 
 ---
 
@@ -136,6 +199,9 @@ Partial update of a vocabulary item.
   "updatedAt": "2023-10-27T10:05:00Z",
   "lastSeenAt": "2023-10-27T10:05:00Z",
   "timesSeen": 1,
-  "isDeleted": false
+  "isDeleted": false,
+  "domain": "string (opt)",
+  "masteryLevel": 0,
+  "reviewFlag": false
 }
 ```

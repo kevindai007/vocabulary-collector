@@ -57,3 +57,10 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 When active, you can use the Dev Token endpoint (see API Docs).
+
+## V2 Features (2026-01)
+- **Dashboard API**: `/v1/stats/heatmap`, `/v1/stats/sources`, `/v1/users/me/stats`.
+- **Word Card Sync**: `/v1/vocab/batch` supports syncing mastery levels.
+- **Filtering**: `/v1/vocab` supports `domain`, `masteryLevel`, and `sort`.
+- **Export**: `/v1/export/csv` generates UTF-8 BOM CSV for Excel.
+- **Database**: Added `domain`, `mastery_level`, `review_flag` to `vocab_items`. Auto-migration enabled via Hibernate `update`.

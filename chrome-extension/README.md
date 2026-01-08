@@ -82,7 +82,11 @@ chrome-extension/
 2.  **Capture**:
     *   **Method A**: Select text on any webpage. Click the small floating icon that appears.
     *   **Method B**: Right-click selected text → "Save & Translate".
-3.  **Review**: The word is instantly saved and a bubble displays the translation.
+3.  **Review (Dashboard)**:
+    *   Open the popup and click **"Open Dashboard"**.
+    *   **Stats**: View heatmap and source charts.
+    *   **Word Card**: Enter "Word Card" mode to review words using Spaced Repetition concepts (Blurry/Known).
+    *   **Export**: Click "Export CSV" to download your list for Anki/Excel.
 
 ## 🤝 Backend API Integration
 
@@ -91,6 +95,8 @@ The extension communicates with the following endpoints:
 *   `POST /auth/google`: Exchanges Google ID Token for Backend JWT.
 *   `POST /v1/vocab`: Saves vocabulary with context.
 *   `GET /v1/vocab`: Syncs vocabulary history (Dashboard).
+*   `GET /v1/stats/*`: Heatmap and source stats.
+*   `POST /v1/vocab/batch`: Syncs review sessions.
 
 ---
 *Built for the Advanced Agentic Coding Project.*

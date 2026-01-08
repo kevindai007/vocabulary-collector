@@ -30,4 +30,7 @@ public class VocabDto {
     private Instant lastSeenAt;
     private int timesSeen;
     private boolean isDeleted;
+    private String domain;
+    private Short masteryLevel;
+    private Boolean reviewFlag;
 }

@@ -83,15 +83,35 @@ ui.logoutBtn.addEventListener('click', async () => {
 });
 
 ui.syncBtn.addEventListener('click', async () => {
-    // Just trigger a dummy sync message for now
-    // In real app, call syncVocab
     ui.syncBtn.textContent = "Syncing...";
+    ui.syncBtn.disabled = true;
     try {
-        // await VocabAPI.syncVocab();
-        setTimeout(() => { ui.syncBtn.textContent = "Sync Now"; }, 1000);
+        // 1. Sync words
+        await VocabAPI.syncVocab();
+
+        // 2. Update user stats
+        const updatedUser = await VocabAPI.getMe();
+        await chrome.storage.local.set({ user: updatedUser });
+        renderDashboard(updatedUser);
+
+        ui.syncBtn.textContent = "Synced!";
+        setTimeout(() => {
+            ui.syncBtn.textContent = "Sync Now";
+            ui.syncBtn.disabled = false;
+        }, 2000);
     } catch (e) {
-        console.error(e);
+        console.error("Sync failed", e);
+        ui.syncBtn.textContent = "Failed";
+        setTimeout(() => {
+            ui.syncBtn.textContent = "Sync Now";
+            ui.syncBtn.disabled = false;
+        }, 2000);
     }
+});
+
+document.getElementById('open-dashboard-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: 'src/dashboard/dashboard.html' });
 });
 
 // Init

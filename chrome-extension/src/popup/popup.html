@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="popup.css">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -31,7 +33,7 @@
                         <span id="sync-status" class="status-badge synced">Synced</span>
                     </div>
                 </div>
-                
+
                 <div class="stats-card">
                     <div class="stat">
                         <span class="stat-val" id="total-words">--</span>
@@ -45,15 +47,14 @@
 
                 <div class="actions">
                     <button id="sync-btn" class="secondary-btn">Sync Now</button>
-                    <!-- Link to full dashboard (for now, placeholder or localhost) -->
-                    <a href="http://localhost:8080/dashboard" target="_blank" class="text-link">Open Dashboard</a>
+                    <a href="#" id="open-dashboard-btn" class="text-link">Open Dashboard</a>
                 </div>
-                
+
                 <div class="debug">
                     <button id="logout-btn" class="text-btn">Logout</button>
                 </div>
             </div>
-            
+
             <div id="error-view" class="state-view hidden">
                 <p class="error-msg"></p>
                 <button id="retry-btn" class="secondary-btn">Retry</button>
@@ -62,4 +63,5 @@
     </div>
     <script type="module" src="popup.js"></script>
 </body>
+
 </html>
